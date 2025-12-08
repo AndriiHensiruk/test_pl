@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Playable — Vertical Comic (1080x1920)</title>
+  <title>Playable — HONEY TOON</title>
   <style>
     html, body {
       height: 100%;
@@ -22,7 +22,7 @@
       align-items: center;
       justify-content: center;
       background: #000;
-      overflow: auto; /* якщо frame більший за екран */
+      overflow: auto; 
     }
 
   .frame {
@@ -41,11 +41,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start; /* тепер елементи йдуть зверху вниз */
-  gap: 28px;
+  justify-content: flex-start;
   background: transparent;
   z-index: 30;
-  padding-top: 60px; /* відступ від верху */
+  padding-top: 60px; 
 }
 
 .splash-bg {
@@ -56,11 +55,10 @@
 }
 .hand {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 80px; /* розмір руки */
-  height: auto;
-  z-index: 20; /* рука під кнопкою */
+  bottom: 40px;          /* той самий рівень, що й кнопка */
+  left: calc(40% + 80px); /* трохи правіше від кнопки */
+  width: 80px;
+  z-index: 5;
   animation: handMove 2s infinite ease-in-out;
 }
 
@@ -90,7 +88,7 @@
     opacity: 0.7;
   }
   50% {
-    transform: translate(-50%, -80px);  /* рух по діагоналі до кнопки */
+    transform: translate(-50%, -80px);  
     opacity: 1;
   }
   100% {
@@ -132,7 +130,7 @@
 }
 
 .start-btn img {
-  width: 220px;           /* розмір картинки кнопки */
+  width: 220px;           
   height: auto;
   display: block;
 }
@@ -141,10 +139,10 @@
   .comic-wrap {
   position: absolute;
   inset: 0;
-  overflow-y: auto;       /* тільки вертикальний скрол */
-  overflow-x: hidden;     /* прибираємо горизонтальний */
+  overflow-y: auto;       
+  overflow-x: hidden;     
   -webkit-overflow-scrolling: touch;
-  padding: 0;             /* без відступів */
+  padding: 0;            
   box-sizing: border-box;
   display: none;
 }
@@ -154,41 +152,44 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;                 /* без проміжків */
+  gap: 0;               
 }
 
 .comic img {
- width: calc(100% + 2px);            /* завжди на всю ширину */
+ width: calc(100% + 2px);            
   height: auto;
   display: block;
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 0;       /* без заокруглень */
-  background: none;       /* без фону */
-  object-fit: cover;      /* заповнює блок без чорних полос */
-  margin-bottom: -1px;    /* щільне з’єднання кадрів */
+  border-radius: 0;       
+  background: none;      
+  object-fit: cover;    
+  margin-bottom: -1px;  
   margin-right: -4px;
 }
 
 
 
-.cta{
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  bottom:44px;
-  padding:16px 32px;
-  border-radius:40px;
-  background:#00a3ff;
-  color:#fff;
-  font-weight:700;
-  font-size:28px;
-  border:0;cursor:pointer;
-  display:none;
-  z-index:40;
-  box-shadow:0 12px 30px rgba(0,163,255,.18)
+.cta {
+  position: fixed;              
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  background: none;           
+  border: none;                
+  padding: 0;
+  cursor: pointer;
+  display: none;               
+  z-index: 999;                 
 }
+
+.cta img {
+  width: 220px;               
+  height: auto;
+  display: block;
+}
+
 
     
   </style>
@@ -220,7 +221,10 @@
       </div>
 
       <!-- CTA -->
-      <button class="cta" id="ctaBtn" aria-hidden="true">Read more</button>
+      <button class="cta" id="ctaBtn" aria-hidden="true">
+        <img src="assets/cta-btn.png" alt="Read more" />
+      </button>
+
 
     </div>
   </div>
@@ -250,19 +254,21 @@
       try{
         const url=new URL(location.href);
         return url.searchParams.get('clickTag')||url.searchParams.get('clicktag')||window.clickTag||window.ClickTag||'https://example.com';
-      }catch{return 'https://example.com';}
+      }catch{return 'https://honeytoon.com/';}
     }
 
-    function updateProgress(){
-      const scrollTop=comicWrap.scrollTop;
-      const scrollHeight=comicWrap.scrollHeight-comicWrap.clientHeight;
-      const pct=scrollHeight>0?Math.min(100,Math.round((scrollTop/scrollHeight)*100)):0;
-      progressBar.style.height=pct+'%';
-      if(pct>=98){
-        ctaBtn.style.display='block';
+   function updateProgress(){
+      const scrollTop = comicWrap.scrollTop;
+      const scrollHeight = comicWrap.scrollHeight - comicWrap.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop/scrollHeight)*100)) : 0;
+
+      // показати кнопку одразу після початку скролу
+      if(scrollTop > 20){ 
+        ctaBtn.style.display = 'block';
         ctaBtn.removeAttribute('aria-hidden');
       }
     }
+
 
     ctaBtn.addEventListener('click',()=>window.open(getClickTag(),'_blank'));
 
