@@ -261,14 +261,25 @@
       comic.appendChild(img);
     }
 
-    function getClickTag(){
-      try{
-        const url=new URL(location.href);
-        return url.searchParams.get('clickTag')||url.searchParams.get('clicktag')||window.clickTag||window.ClickTag||'https://example.com';
-      }catch{return 'https://honeytoon.com/';}
+    function getClickTagMid(){
+      return 'https://honeytoon.com/comic/teach-me-first-ak/1'; // посилання поки не дочитав
     }
 
-   function updateProgress(){
+    function getClickTagEnd(){
+      return 'https://honeytoon.com/comic/teach-me-first-ak/2'; // посилання коли дочитав до кінця
+    }
+
+    ctaBtn.addEventListener('click',()=>{
+      if(ctaBtn.classList.contains('scaling')){
+        // якщо кнопка вже у фінальному стані (кінець коміксу)
+        window.open(getClickTagEnd(),'_blank');
+      } else {
+        // якщо ще не дочитав
+        window.open(getClickTagMid(),'_blank');
+      }
+    });
+
+    function updateProgress(){
       const scrollTop = comicWrap.scrollTop;
       const scrollHeight = comicWrap.scrollHeight - comicWrap.clientHeight;
       const pct = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop/scrollHeight)*100)) : 0;
@@ -279,9 +290,9 @@
         ctaBtn.removeAttribute('aria-hidden');
       }
 
-      // коли досягнуто кінця — додати анімацію
+      // коли досягнуто кінця — додати анімацію і змінити логіку
       if(pct >= 98){
-        ctaBtn.classList.add('scaling');
+        ctaBtn.classList.add('scaling'); // тепер кнопка веде на інше посилання
       }
     }
 
