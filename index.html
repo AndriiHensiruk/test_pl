@@ -96,6 +96,16 @@
     opacity: 0.7;
   }
 }
+@keyframes pulse {
+  0%   { transform: translateX(-50%) scale(1); }
+  50%  { transform: translateX(-50%) scale(1.1); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+
+.cta.scaling {
+  animation: pulse 1s infinite ease-in-out;
+}
+
 
     /* Автоматичне масштабування тільки на вузьких екранах */
     @media (max-width:1080px) {
@@ -175,7 +185,7 @@
   position: fixed;              
   left: 50%;
   transform: translateX(-50%);
-  bottom: 20px;
+  bottom: 40px;
   background: none;           
   border: none;                
   padding: 0;
@@ -262,12 +272,18 @@
       const scrollHeight = comicWrap.scrollHeight - comicWrap.clientHeight;
       const pct = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop/scrollHeight)*100)) : 0;
 
-      // показати кнопку одразу після початку скролу
+      // показати кнопку після початку скролу
       if(scrollTop > 20){ 
         ctaBtn.style.display = 'block';
         ctaBtn.removeAttribute('aria-hidden');
       }
+
+      // коли досягнуто кінця — додати анімацію
+      if(pct >= 98){
+        ctaBtn.classList.add('scaling');
+      }
     }
+
 
 
     ctaBtn.addEventListener('click',()=>window.open(getClickTag(),'_blank'));
